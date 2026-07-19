@@ -1,9 +1,4 @@
 # User Payout Management System
-
-A simple backend system built using **FastAPI**, **SQLAlchemy**, and **SQLite** to manage affiliate user payouts.
-
-This project was developed as part of an **SDE Intern Assignment**. The focus of the project is on implementing clean backend architecture and business logic rather than building a frontend.
-
 ---
 
 # Tech Stack
