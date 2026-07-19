@@ -140,6 +140,7 @@ POST
 /users
 ```
 Creates a new user.
+
 ---
 ### Get Users
 
@@ -149,6 +150,7 @@ GET
 /users
 ```
 Returns all users.
+
 ---
 
 ## Sales
@@ -162,6 +164,7 @@ POST
 ```
 Creates a new sale.
 Every new sale starts with **Pending** status.
+
 ---
 
 ### Get Sales
@@ -172,6 +175,7 @@ GET
 /sales
 ```
 Returns all sales.
+
 ---
 
 ### Reconcile Sale
@@ -198,6 +202,7 @@ or
 }
 ```
 Updates the sale status and performs the final payout calculation.
+
 ---
 
 ## Advance Payout
@@ -268,7 +273,6 @@ FastAPI was chosen as the backend framework.
 **Reason:**
 
 * Easy to build REST APIs with minimal boilerplate.
-* Automatic Swagger documentation (`/docs`) for testing APIs.
 * Clean dependency injection support.
 * Good performance and modern Python features.
 
