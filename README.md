@@ -212,7 +212,7 @@ Response Body
         "brand": "brand_1",
         "earning": 40.0,
         "status": "pending",
-        "advance_paid": true,
+        "advance_paid": false,
         "advance_amount": 0.0
     }
 }
