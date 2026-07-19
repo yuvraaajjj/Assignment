@@ -43,7 +43,6 @@ def reconcile_sale(db, sale_id: int, new_status: str):
             detail="Sale not found"
         )
 
-    # Prevent reconciling twice
     if sale.status != "pending":
         raise HTTPException(
             status_code=400,
