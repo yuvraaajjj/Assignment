@@ -123,6 +123,7 @@ user-payout-system/
 
 # Database Design
 
+<img width="985" height="636" alt="image" src="https://github.com/user-attachments/assets/40cbc0c8-fa20-4155-b858-8d067625e9e4" />
 
 ---
 
