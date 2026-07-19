@@ -139,6 +139,24 @@ POST
 ```
 /users
 ```
+
+Request Body
+
+```json
+{
+    "username": "Yuvraj"
+}
+```
+
+Response Body
+
+```json
+    {
+        "id": 1,
+        "username": "Yuvraj",
+        "withdrawable_balance": 0.0
+    }
+```
 Creates a new user.
 
 ---
@@ -149,6 +167,18 @@ GET
 ```
 /users
 ```
+
+Response Body
+```json
+{
+     {
+        "id": 1,
+        "username": "Yuvraj",
+        "withdrawable_balance": 0.0
+     }
+}
+```
+
 Returns all users.
 
 ---
@@ -162,6 +192,31 @@ POST
 ```
 /sales
 ```
+
+Request Body
+
+```json
+{
+  "user_id": 1,
+  "brand": "brand_1",
+  "earning": 40
+}
+```
+Response Body
+
+```json
+[
+    {
+        "id": 1,
+        "user_id": 1,
+        "brand": "brand_1",
+        "earning": 40.0,
+        "status": "pending",
+        "advance_paid": true,
+        "advance_amount": 0.0
+    }
+}
+```
 Creates a new sale.
 Every new sale starts with **Pending** status.
 
@@ -173,6 +228,22 @@ GET
 
 ```
 /sales
+```
+
+Response Body
+
+```json
+[
+    {
+        "id": 1,
+        "user_id": 1,
+        "brand": "brand_1",
+        "earning": 40.0,
+        "status": "pending",
+        "advance_paid": true,
+        "advance_amount": 0.0
+    }
+}
 ```
 Returns all sales.
 
