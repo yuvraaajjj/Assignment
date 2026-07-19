@@ -89,6 +89,12 @@ The withdrawn amount is automatically credited back to the user's withdrawable b
 
 ---
 
+# Class Diagram
+
+<img width="948" height="660" alt="image" src="https://github.com/user-attachments/assets/b4266dc1-5ba0-433d-ae2a-07e153786a4e" />
+
+---
+
 # Project Structure
 
 ```text
@@ -138,11 +144,8 @@ POST
 ```
 /users
 ```
-
 Creates a new user.
-
 ---
-
 ### Get Users
 
 GET
@@ -150,21 +153,7 @@ GET
 ```
 /users
 ```
-
 Returns all users.
-
----
-
-### Get User Balance
-
-GET
-
-```
-/users/{user_id}/balance
-```
-
-Returns the user's current withdrawable balance.
-
 ---
 
 ## Sales
@@ -176,11 +165,8 @@ POST
 ```
 /sales
 ```
-
 Creates a new sale.
-
 Every new sale starts with **Pending** status.
-
 ---
 
 ### Get Sales
@@ -190,9 +176,7 @@ GET
 ```
 /sales
 ```
-
 Returns all sales.
-
 ---
 
 ### Reconcile Sale
@@ -218,9 +202,7 @@ or
     "status":"rejected"
 }
 ```
-
 Updates the sale status and performs the final payout calculation.
-
 ---
 
 ## Advance Payout
@@ -234,32 +216,7 @@ POST
 ```
 
 Processes advance payouts for all eligible pending sales.
-
 Only sales that have not already received an advance payout are processed.
-
----
-
-### View Advance Payouts
-
-GET
-
-```
-/payouts/advance
-```
-
-Returns all advance payout records.
-
----
-
-### View Final Payouts
-
-GET
-
-```
-/payouts/final
-```
-
-Returns all final payout records.
 
 ---
 
