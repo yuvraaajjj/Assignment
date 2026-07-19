@@ -123,91 +123,6 @@ user-payout-system/
 
 # Database Design
 
-The project uses SQLite.
-
-## Users Table
-
-Stores information about every user.
-
-Fields
-
-* id
-* username
-* withdrawable_balance
-* last_withdrawal_at
-
----
-
-## Sales Table
-
-Stores all affiliate sales.
-
-Fields
-
-* id
-* user_id
-* brand
-* earning
-* status
-* advance_paid
-* advance_amount
-* created_at
-
-Possible Status
-
-* pending
-* approved
-* rejected
-
----
-
-## Advance Payouts Table
-
-Stores every advance payout made.
-
-Fields
-
-* id
-* sale_id
-* amount
-* status
-* created_at
-
----
-
-## Final Payouts Table
-
-Stores final payout calculations after reconciliation.
-
-Fields
-
-* id
-* sale_id
-* user_id
-* amount
-* created_at
-
----
-
-## Withdrawals Table
-
-Stores withdrawal requests.
-
-Fields
-
-* id
-* user_id
-* amount
-* status
-* created_at
-
-Possible Status
-
-* pending
-* success
-* failed
-* cancelled
-* rejected
 
 ---
 
@@ -362,7 +277,6 @@ Request
 ```json
 {
     "user_id":1,
-    "amount":50
 }
 ```
 
@@ -391,102 +305,112 @@ If the status becomes Failed, Cancelled or Rejected, the amount is refunded to t
 
 ---
 
-### View Withdrawals
+# Design Decisions and Trade-offs
 
-GET
+## 1. FastAPI for Backend Development
 
-```
-/withdrawals
-```
+**Decision:**
+FastAPI was chosen as the backend framework.
 
-Returns all withdrawal records.
+**Reason:**
 
----
+* Easy to build REST APIs with minimal boilerplate.
+* Automatic Swagger documentation (`/docs`) for testing APIs.
+* Clean dependency injection support.
+* Good performance and modern Python features.
 
-# Business Logic
-
-## Advance Payout
-
-Every pending sale receives an advance payout equal to **10%** of its earnings.
-
-Example
-
-Sale Earnings
-
-```
-₹100
-```
-
-Advance Paid
-
-```
-₹10
-```
-
-The sale is marked as:
-
-```
-advance_paid = True
-```
-
-This ensures that even if the advance payout API is called multiple times, the same sale will never receive another advance payout.
+**Trade-off:**
+For a larger production system, frameworks like Django could provide built-in authentication, admin panels, and ORM integration. However, FastAPI is lightweight and better suited for this assignment.
 
 ---
 
-## Approved Sale
+## 2. SQLite as the Database
 
-Example
+**Decision:**
+SQLite was used instead of PostgreSQL or MySQL.
 
-Sale Earnings
+**Reason:**
 
-```
-₹100
-```
+* No installation or configuration required.
+* Easy to set up and run locally.
+* Suitable for demonstrating database design and business logic.
 
-Advance Already Paid
-
-```
-₹10
-```
-
-Remaining Payout
-
-```
-100 - 10 = ₹90
-```
-
-The remaining ₹90 is credited to the user's withdrawable balance.
+**Trade-off:**
+SQLite is not ideal for applications with many concurrent users because it has limited write concurrency. A production system would typically use PostgreSQL or MySQL.
 
 ---
 
-## Rejected Sale
+## 3. SQLAlchemy ORM
 
-Example
+**Decision:**
+SQLAlchemy was used for database operations.
 
-Sale Earnings
+**Reason:**
 
-```
-₹100
-```
+* Provides an object-oriented way to interact with the database.
+* Reduces raw SQL queries.
+* Makes models and relationships easier to maintain.
 
-Advance Already Paid
-
-```
-₹10
-```
-
-Since the sale was rejected, the user should not receive any payout.
-The previously paid ₹10 is deducted from the user's withdrawable balance.
+**Trade-off:**
+ORMs add a small performance overhead compared to raw SQL, but the improved readability and maintainability make them a better choice for this project.
 
 ---
 
-## Withdrawal Rule
+## 4. Layered Architecture
 
-A user can withdraw only once every 24 hours.
-If another withdrawal is attempted before 24 hours have passed, the request is rejected.
+**Decision:**
+The application is divided into Routes, Services, and Database Models.
+
+**Reason:**
+
+* Routes handle HTTP requests and responses.
+* Services contain the business logic.
+* Models represent database tables.
+
+This separation keeps the code organized and easier to maintain.
+
+**Trade-off:**
+A layered architecture requires more files compared to placing everything in one file, but it makes the project cleaner and easier to extend.
 
 ---
 
-## Failed Withdrawal Recovery
+## 6. Idempotent Advance Payout Processing
+
+**Decision:**
+Each sale has an `advance_paid` flag.
+
+**Reason:**
+The advance payout process may run multiple times. The flag ensures that an advance payout is processed only once for each sale, preventing duplicate payments.
+
+**Trade-off:**
+This approach is simple and effective for a single application instance. In a distributed system, additional mechanisms such as database locks or distributed transactions would be required.
+
+---
+
+## 7. Withdrawal Restriction
+
+**Decision:**
+The user's last withdrawal timestamp is stored in the User table.
+
+**Reason:**
+Before processing a withdrawal, the system checks whether 24 hours have passed since the previous withdrawal.
+
+**Trade-off:**
+This implementation assumes a single application instance. In high-concurrency systems, stronger transaction handling would be required to prevent race conditions.
+
+---
+
+## 8. Failed Withdrawal Recovery
+
+**Decision:**
+If a withdrawal fails, the withdrawn amount is credited back to the user's withdrawable balance.
+
+**Reason:**
+This ensures users do not permanently lose funds because of failed payment processing.
+
+**Trade-off:**
+The recovery is performed immediately when the withdrawal status is updated. In a production environment, this would typically be handled asynchronously by a payment gateway callback or event-driven system.
+
+---
 
 If a withdrawal fails after being created, the withdrawn amount is automatically credited back to the user's withdrawable balance.
